@@ -1717,7 +1717,7 @@ namespace Prowl.PaperUI
         public ElementBuilder TextField(
             string value,
             TextInputSettings settings,
-            Action<string> onChange = null,
+            Action<string> onChange,
             [System.Runtime.CompilerServices.CallerLineNumber] int intID = 0)
         {
             return CreateTextInput(value, settings, onChange, false, intID);
@@ -1738,7 +1738,7 @@ namespace Prowl.PaperUI
         public ElementBuilder TextField(
             string value,
             FontFile font,
-            Action<string> onChange = null,
+            Action<string> onChange,
             Color? textColor = null,
             string placeholder = "",
             Color? placeholderColor = null,
@@ -1764,7 +1764,7 @@ namespace Prowl.PaperUI
         public ElementBuilder TextArea(
             string value,
             TextInputSettings settings,
-            Action<string> onChange = null,
+            Action<string> onChange,
             [System.Runtime.CompilerServices.CallerLineNumber] int intID = 0)
         {
             return CreateTextInput(value, settings, onChange, true, intID);
@@ -1785,7 +1785,7 @@ namespace Prowl.PaperUI
         public ElementBuilder TextArea(
             string value,
             FontFile font,
-            Action<string> onChange = null,
+            Action<string> onChange,
             string placeholder = "",
             Color? textColor = null,
             Color? placeholderColor = null,
@@ -1967,7 +1967,7 @@ namespace Prowl.PaperUI
                 SaveTextInputState(currentState);
 
                 if (valueChanged)
-                    onChange?.Invoke(currentState.Value);
+                    onChange.Invoke(currentState.Value);
             });
 
             // Handle character input
@@ -1991,7 +1991,7 @@ namespace Prowl.PaperUI
 
                 EnsureCursorVisible(ref currentState, settings, isMultiLine);
                 SaveTextInputState(currentState);
-                onChange?.Invoke(currentState.Value);
+                onChange.Invoke(currentState.Value);
             });
 
             // Render cursor and selection
